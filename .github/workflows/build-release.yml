@@ -1,4 +1,4 @@
-name: Build APK & Release
+name: Publish APK Release
 
 on:
   push:
@@ -9,40 +9,20 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch built APK
+        run: |
+          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/wFboPcUnDd"
+          echo "5bef40eaed44f08f94cb3d74932f283d421958a9b856c3e6a70b8d3b41100784  GameBud_Tom.apk" | sha256sum -c -
+          ls -la GameBud_Tom.apk
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install build tools
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
-
-      - name: Python deps
-        run: pip install pillow
-
-      - name: Build APK
-        run: bash build/build.sh
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: GameBud_Tom_apk
-          path: build/GameBud_Tom.apk
-
-      - name: Create Release
-        if: startsWith(github.ref, 'refs/heads/main')
+      - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
           name: GameBud 汤姆猫 v1.0.0
-          body: "独立安卓安装包：扁平图标、点击开机、眼耳嘴手动画、8 语言语音、摄像头看护提醒、按系统版本与机型自适应液态玻璃。"
-          files: build/GameBud_Tom.apk
+          body: "独立安卓安装包（com.gamebud.talkingtom）：扁平图标、点击开机、眼耳嘴手动画、8 语言语音、摄像头陪伴提醒、按系统版本与机型自适应液态玻璃。\n\n下载下方 GameBud_Tom.apk 安装即可。"
+          files: GameBud_Tom.apk
           fail_on_unmatched_files: true
