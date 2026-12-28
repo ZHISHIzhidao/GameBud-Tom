@@ -12,18 +12,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Remove superseded v1.6.2
+      - name: Remove superseded v1.6.3
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release delete v1.6.2 -y --cleanup-tag || true
+        run: gh release delete v1.6.3 -y --cleanup-tag || true
 
       - name: Fetch built APK
         run: |
           set -u
-          SIZE=563510056
-          SHA=23229d60dcbd2af0d141c7e4dde991ecd7123f6702e61ac4bebc8c584396f224
-          U1='https://aka.doubaocdn.com/s/CgdrFYRO7L'
+          SIZE=563514152
+          SHA=26464e94463dcf73cffc15ee85917cb56d281e4e9de8ca509b3544f0137e73d9
+          U1='https://aka.doubaocdn.com/s/0Yzln4iCSN'
           ok=0
           for round in $(seq 1 40); do
             for u in "$U1"; do
@@ -51,8 +51,8 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.3
-          name: GameBud 汤姆猫 v1.6.3 双声音版
-          body: "更新：1）新增两种说话声音，顶栏“声音：系统语音/测试声音”按钮一键切换（切换时试听一句并记住选择）：系统语音＝系统 TextToSpeech 原声（音高 1.14、语速 1.0）；测试声音＝系统 TextToSpeech 高音快速卡通变调（音高 1.50、语速 1.12），两者都纯离线、不增加模型；2）继续保留 v1.6.2 的全部改动：横屏界面、仅“耳朵/说话/手”三个按钮（耳朵与手点击有整图摆动动作，无“眼睛”按钮）、无看护模式且不申请摄像头权限（仅 RECORD_AUDIO）、直接喊“汤姆猫”唤醒修复（重建识别器+同音词+12秒看门狗）、咳嗽音量启发式提醒与主动关心句。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动需约 1.1GB 空闲存储空间；语音识别依赖系统 SpeechRecognizer 服务；测试声音是系统 TTS 变调，不是官方配音或真人克隆音色。"
+          tag_name: v1.6.4
+          name: GameBud 汤姆猫 v1.6.4 实时看护版
+          body: "更新：1）恢复并强化摄像头实时看护：应用启动后自动申请并打开前置摄像头（无需按钮、无模式开关），左上角显示实时预览小窗与“正在看着你”状态，画面在本机分析亮度与运动量，动作太快、光线暗、长时间不动会语音提醒；关机后摄像头仍保持开启；2）保留两种说话声音（顶栏“声音：系统语音/测试声音”一键切换并试听，测试声音为系统 TTS 高音快速变调）；3）保留横屏界面、仅“耳朵/说话/手”三个按钮（耳朵与手点击有整图摆动动作，无“眼睛”按钮）、直接喊“汤姆猫”唤醒修复、咳嗽音量启发式提醒与主动关心句。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动需约 1.1GB 空闲存储空间；权限为麦克风（RECORD_AUDIO）与摄像头（CAMERA）；测试声音是系统 TTS 变调，不是官方配音或真人克隆音色。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
