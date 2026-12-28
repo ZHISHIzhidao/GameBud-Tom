@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch built APK
         run: |
-          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/u1r3NS6eoi"
-          echo "e812c7c1de6fc2e210ba3d29bb02fcf9bf2feb4d0006e478ed124fa8d5c28d84  GameBud_Tom.apk" | sha256sum -c -
+          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/4h0vWStHFm"
+          echo "99d774b7a6293fd18e4ab8a7cfb902b6b6b2823d9932ca96c6ef72c067cd5c85  GameBud_Tom.apk" | sha256sum -c -
           ls -la GameBud_Tom.apk
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.3
-          name: GameBud 汤姆猫 v1.4.3
-          body: "更新：彻底撤掉分层补丁（不再像解体），页内恢复完整官方 3D 汤姆猫整图；动作幅度大幅减小（呼吸缩放/轻摆/按压幅度减到原来的三分之一左右）；戳一下汤姆猫 = 开始听你说话，再戳一下变调复述。"
+          tag_name: v1.5.0
+          name: GameBud 汤姆猫 v1.5.0
+          body: "更新：语音唤醒——开机后系统语音识别常开监听，喊“汤姆猫”即开始录你的话，说完自动用高音腔调复述（基于安卓系统 SpeechRecognizer，部分机型需开启语音识别服务/联网）；点汤姆猫不再切麦克风；官方 3D 整图保留、动作幅度小。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
