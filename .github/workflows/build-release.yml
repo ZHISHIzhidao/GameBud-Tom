@@ -12,18 +12,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Remove superseded v1.6.1
+      - name: Remove superseded v1.6.2
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release delete v1.6.1 -y --cleanup-tag || true
+        run: gh release delete v1.6.2 -y --cleanup-tag || true
 
       - name: Fetch built APK
         run: |
           set -u
           SIZE=563510056
-          SHA=a42fd5d3be1f0cc771e0791a7e58aff2ef2839ad0fa09b523652bce503535957
-          U1='https://aka.doubaocdn.com/s/2IoU6VDcJz'
+          SHA=23229d60dcbd2af0d141c7e4dde991ecd7123f6702e61ac4bebc8c584396f224
+          U1='https://aka.doubaocdn.com/s/CgdrFYRO7L'
           ok=0
           for round in $(seq 1 40); do
             for u in "$U1"; do
@@ -51,8 +51,8 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.2
-          name: GameBud 汤姆猫 v1.6.2 横屏修复版
-          body: "更新：1）界面改为横屏（sensorLandscape，支持正反两个横向方向），重排横屏布局：汤姆猫居中、控制坞在右侧竖排、状态条在左下、启动检测卡横屏紧凑显示；2）控制坞只保留“耳朵”“说话”“手”三个按钮：去掉“眼睛”按钮；“耳朵”“手”按钮恢复，并接入整图可见动作（耳朵→左右摆动+抖动，手→左右摆手），不再是点了没反应；3）删除“看护模式”（实时摄像头看护）及其按钮、浮窗、权限与代码，应用不再申请 CAMERA 权限，也不访问摄像头，只保留 RECORD_AUDIO（系统语音识别用）；4）修复直接喊“汤姆猫”不触发：WakeBridge 重启识别器前先销毁旧识别器（避免旧实例占麦/泄漏导致唤醒一直失败），并扩充同音字唤醒词（汤姆猫/汤母猫/唐母猫/汤姆喵/汤姆毛等）与 12 秒卡死看门狗；5）新增关心提醒：唤醒监听时用系统识别回调的音量短促突发做咳嗽启发式判断（非医学检测，可能误判），检测到后气泡+语音提醒多喝温水/按医嘱吃药；待机时偶尔主动提醒喝水、活动、护眼、添衣；对话中提到咳嗽/感冒也会补一句关心。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动复制模型需要约 1.1GB 空闲存储空间；语音识别仍依赖系统 SpeechRecognizer 服务；权限仅麦克风（无摄像头、无联网权限）。"
+          tag_name: v1.6.3
+          name: GameBud 汤姆猫 v1.6.3 双声音版
+          body: "更新：1）新增两种说话声音，顶栏“声音：系统语音/测试声音”按钮一键切换（切换时试听一句并记住选择）：系统语音＝系统 TextToSpeech 原声（音高 1.14、语速 1.0）；测试声音＝系统 TextToSpeech 高音快速卡通变调（音高 1.50、语速 1.12），两者都纯离线、不增加模型；2）继续保留 v1.6.2 的全部改动：横屏界面、仅“耳朵/说话/手”三个按钮（耳朵与手点击有整图摆动动作，无“眼睛”按钮）、无看护模式且不申请摄像头权限（仅 RECORD_AUDIO）、直接喊“汤姆猫”唤醒修复（重建识别器+同音词+12秒看门狗）、咳嗽音量启发式提醒与主动关心句。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动需约 1.1GB 空闲存储空间；语音识别依赖系统 SpeechRecognizer 服务；测试声音是系统 TTS 变调，不是官方配音或真人克隆音色。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
