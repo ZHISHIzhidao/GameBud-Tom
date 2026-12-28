@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch built APK
         run: |
-          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/wFboPcUnDd"
-          echo "5bef40eaed44f08f94cb3d74932f283d421958a9b856c3e6a70b8d3b41100784  GameBud_Tom.apk" | sha256sum -c -
+          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/zDGl2MfreI"
+          echo "1de55d56ca271b05e300e387ccd96e7803186ecb5c72f5571828e8c31eddf0f6  GameBud_Tom.apk" | sha256sum -c -
           ls -la GameBud_Tom.apk
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: GameBud 汤姆猫 v1.0.0
-          body: "独立安卓安装包（com.gamebud.talkingtom）：扁平图标、点击开机、眼耳嘴手动画、8 语言语音、摄像头陪伴提醒、按系统版本与机型自适应液态玻璃。\n\n下载下方 GameBud_Tom.apk 安装即可。"
+          tag_name: v1.1.1
+          name: GameBud 汤姆猫 v1.1.1
+          body: "更新：1）图标换成官方会说话的汤姆猫官方图标；2）修复语音：系统 TTS 初始化未就绪时排队等待，不再发出‘呱呱’合成声；增加多引擎探测与失败重试。\n\n下载下方 GameBud_Tom.apk 安装即可（Android 8.0–17）。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
