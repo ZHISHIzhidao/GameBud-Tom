@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch built APK
         run: |
-          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/ElfesbmoNO"
-          echo "8ac13f332a049103ef11032b73b06ecb84d32de935f6b2d651a8fde611f3baa9  GameBud_Tom.apk" | sha256sum -c -
+          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/1GPgztfXCz"
+          echo "6ec55b170312254651c398f1dcfe844c04df96c00414adee3b1b3ebf539255be  GameBud_Tom.apk" | sha256sum -c -
           ls -la GameBud_Tom.apk
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.1
-          name: GameBud 汤姆猫 v1.4.1
-          body: "更新：1）摄像头‘动作太快’提醒阈值调高：需帧差 > 0.30 且连续 3 次采样才提醒，冷却 20 秒，轻微移动（如 20cm 左右的小动作）不再误报；2）麦克风改用原生录音桥，授权后即可真正录到声音；3）点一下汤姆猫就开始听你说话，再点一下停止并用高音腔调复述。"
+          tag_name: v1.4.2
+          name: GameBud 汤姆猫 v1.4.2
+          body: "更新：撤掉分层抠图动画（眉心/嘴/耳补丁接缝明显、很丑），恢复干净的官方 3D 整图；保留 v1.4.1 的动作阈值修正、原生麦克风、点汤姆猫说话功能。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
