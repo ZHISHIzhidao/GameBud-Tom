@@ -12,12 +12,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Remove superseded v1.6.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release delete v1.6.1 -y --cleanup-tag || true
+
       - name: Fetch built APK
         run: |
           set -u
-          SIZE=563514152
-          SHA=7efa9d4ea23899f79ac7287d874029c0698a26e7b1e3dafd1b0bef5b6b8dc9ef
-          U1='https://aka.doubaocdn.com/s/idBL2MVUBH'
+          SIZE=563510056
+          SHA=a42fd5d3be1f0cc771e0791a7e58aff2ef2839ad0fa09b523652bce503535957
+          U1='https://aka.doubaocdn.com/s/2IoU6VDcJz'
           ok=0
           for round in $(seq 1 40); do
             for u in "$U1"; do
@@ -45,8 +51,8 @@ jobs:
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.1
-          name: GameBud 汤姆猫 v1.6.1 横屏版
-          body: "更新：界面改为横屏（sensorLandscape，支持正反两个横向方向），并重排横屏布局：汤姆猫居中、控制坞移到右侧竖排、状态条移到左下、启动检测卡片横屏紧凑显示；控制坞只保留“说话”“看护”两个按钮，移除整图上无法局部驱动的“眼睛/耳朵/手”按钮。其余同 v1.6.0（方案 A 纯离线本地 AI 对话、系统语音识别唤醒、系统 TTS 朗读）。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动复制模型需要约 1.1GB 空闲存储空间（剩余不足 600MB 会提示）；语音识别仍依赖系统 SpeechRecognizer 服务；权限仅摄像头与麦克风（无联网权限）；摄像头预览基于 WebView getUserMedia，切后台或被占用后可能冻结，需再点一次“看护”重开。"
+          tag_name: v1.6.2
+          name: GameBud 汤姆猫 v1.6.2 横屏修复版
+          body: "更新：1）界面改为横屏（sensorLandscape，支持正反两个横向方向），重排横屏布局：汤姆猫居中、控制坞在右侧竖排、状态条在左下、启动检测卡横屏紧凑显示；2）控制坞只保留“耳朵”“说话”“手”三个按钮：去掉“眼睛”按钮；“耳朵”“手”按钮恢复，并接入整图可见动作（耳朵→左右摆动+抖动，手→左右摆手），不再是点了没反应；3）删除“看护模式”（实时摄像头看护）及其按钮、浮窗、权限与代码，应用不再申请 CAMERA 权限，也不访问摄像头，只保留 RECORD_AUDIO（系统语音识别用）；4）修复直接喊“汤姆猫”不触发：WakeBridge 重启识别器前先销毁旧识别器（避免旧实例占麦/泄漏导致唤醒一直失败），并扩充同音字唤醒词（汤姆猫/汤母猫/唐母猫/汤姆喵/汤姆毛等）与 12 秒卡死看门狗；5）新增关心提醒：唤醒监听时用系统识别回调的音量短促突发做咳嗽启发式判断（非医学检测，可能误判），检测到后气泡+语音提醒多喝温水/按医嘱吃药；待机时偶尔主动提醒喝水、活动、护眼、添衣；对话中提到咳嗽/感冒也会补一句关心。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动复制模型需要约 1.1GB 空闲存储空间；语音识别仍依赖系统 SpeechRecognizer 服务；权限仅麦克风（无摄像头、无联网权限）。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
