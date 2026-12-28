@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch built APK
         run: |
-          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/o5dyp9sFUx"
-          echo "783e7e98565e9bfb3c436bfb90d3c1346c85d30c0391cb01d81dab2c0e16ae70  GameBud_Tom.apk" | sha256sum -c -
+          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/CNLCd6FytG"
+          echo "5acf92edee77373316eea66455c1444fb181db9324623e07124db93bad9af1cc  GameBud_Tom.apk" | sha256sum -c -
           ls -la GameBud_Tom.apk
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: GameBud 汤姆猫 v1.2.0
-          body: "更新：1）页内汤姆猫换成官方 3D 全身形象，不再用手绘矢量猫；2）点一下汤姆猫只做动作不发声；3）说话时不再弹跳，仅轻微摆动；4）底部‘嘴巴’按钮改为‘说话’麦克风按钮：点击开启麦克风录音，再点一下停止，汤姆猫用变高音腔调复述你说的话（纯录音回放，不是系统合成音）。"
+          tag_name: v1.2.1
+          name: GameBud 汤姆猫 v1.2.1
+          body: "修复：官方 3D 汤姆猫图片因双重位移偏到左边、且点击区域失效导致点一下开不了机；现在角色居中、可点击开机，说话不弹跳。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
