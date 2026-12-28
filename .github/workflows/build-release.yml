@@ -14,15 +14,15 @@ jobs:
     steps:
       - name: Fetch built APK
         run: |
-          curl -fsSL -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/4h0vWStHFm"
-          echo "99d774b7a6293fd18e4ab8a7cfb902b6b6b2823d9932ca96c6ef72c067cd5c85  GameBud_Tom.apk" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 10 -o GameBud_Tom.apk "https://aka.doubaocdn.com/s/FNIYUxoEDh"
+          echo "79349bf3b2368e1f9b2d2e6a1bacd82e7eafe5f3b24aeb99ac5134feb0b8eac2  GameBud_Tom.apk" | sha256sum -c -
           ls -la GameBud_Tom.apk
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
-          name: GameBud 汤姆猫 v1.5.0
-          body: "更新：语音唤醒——开机后系统语音识别常开监听，喊“汤姆猫”即开始录你的话，说完自动用高音腔调复述（基于安卓系统 SpeechRecognizer，部分机型需开启语音识别服务/联网）；点汤姆猫不再切麦克风；官方 3D 整图保留、动作幅度小。"
+          tag_name: v1.6.0
+          name: GameBud 汤姆猫 v1.6.0 本地AI版
+          body: "更新：接入方案 A 纯离线本地 AI 对话（llama.cpp + Qwen2.5-0.5B-Instruct Q4_K_M）：喊“汤姆猫”唤醒 → 系统语音识别听一句 → 本地模型流式生成回复 → 系统 TTS 朗读 → 自动恢复唤醒监听；移除原有变调复述；信息面板新增“语音识别”“本地 AI”状态。\n\n注意：APK 约 537MB（仅 arm64-v8a，已内置 491MB 模型）；首次启动会把模型复制到应用私有目录，需要约 1.1GB 空闲存储空间（剩余不足 600MB 会提示）；语音识别仍依赖系统 SpeechRecognizer 服务，并非完全离线；权限仅摄像头与麦克风（无联网权限）；汤姆猫非官方音色，由系统 TTS 朗读。"
           files: GameBud_Tom.apk
           fail_on_unmatched_files: true
